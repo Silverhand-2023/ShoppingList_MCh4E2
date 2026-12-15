@@ -4,16 +4,16 @@ namespace ShoppingList_MCh4E2.Views;
 
 public partial class ShoppingListPage : ContentPage
 {
-    private readonly ShoppingListViewModel viewModel;
-	public ShoppingListPage(ShoppingListViewModel viewModel)
+    private ShoppingListViewModel ViewModel { get; set; }
+    public ShoppingListPage(ShoppingListViewModel viewModel)
 	{
 		InitializeComponent();
-        this.viewModel = viewModel;
-		BindingContext = this.viewModel;
+        ViewModel = viewModel;
+		BindingContext = ViewModel;
 	}
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await viewModel.InitShoppingList();
+        await ViewModel.InitShoppingList();
     }
 }

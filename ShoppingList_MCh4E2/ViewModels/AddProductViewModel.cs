@@ -20,7 +20,7 @@ namespace ShoppingList_MCh4E2.ViewModels
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public List<string> Categories { get; set; } = DefaultCategoriesConstants.DefaultCategories;
+        public List<string> Categories { get; set; } = new();
 
         public List<string> QuantityUnits { get; } = [
             "l",
@@ -106,7 +106,6 @@ namespace ShoppingList_MCh4E2.ViewModels
 
             AddProductCommand = new Command(async() => await AddProduct());
 
-            category = Categories[0];
             quantityUnit = QuantityUnits[0];
             shop = Shops[0];
         }
@@ -118,6 +117,15 @@ namespace ShoppingList_MCh4E2.ViewModels
 
         public async Task InitCategoryPresets()
         {
+            Categories.Clear();
+
+            foreach(var category in DefaultCategoriesConstants.DefaultCategories)
+            {
+                Categories.Add(category);
+            }
+
+            category = Categories[0];
+
             List<string> tempList =  await FileService.LoadCategoryPresets();
 
             foreach (var category in tempList)
@@ -155,7 +163,7 @@ namespace ShoppingList_MCh4E2.ViewModels
 
             decimal quantity;
 
-            if(!decimal.TryParse(QuantityString, out quantity)|| quantity<= 0)
+            if(!decimal.TryParse(QuantityString, out quantity) || quantity<= 0)
             {
                 await Shell.Current.DisplayAlertAsync("Błąd", "Ilość musi być liczbą większą od zera.", "OK");
                 return false;

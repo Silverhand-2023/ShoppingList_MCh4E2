@@ -117,11 +117,12 @@ namespace ShoppingList_MCh4E2.Services
         }
         public async Task ExportShoppingList(List<Category> shoppingList)
         {
-            using var stream = new MemoryStream(Encoding.Default.GetBytes("Hello from the Community Toolkit!"));
+            var xml = CreateShoppingListXMLFile(shoppingList);
+
+            using var stream = new MemoryStream(Encoding.Default.GetBytes(xml.ToString()));
             var fileSaverResult = await FileSaver.Default.SaveAsync($"Export lista zakupów.xml", stream);
             if (fileSaverResult.IsSuccessful)
             {
-                CreateShoppingListXMLFile(shoppingList).Save(fileSaverResult.FilePath);
                 await Shell.Current.DisplayAlertAsync("Sukces", "Wyeksportowano liste zakupów", "Ok");
             }
             else

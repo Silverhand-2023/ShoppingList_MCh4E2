@@ -116,7 +116,7 @@ namespace ShoppingList_MCh4E2.ViewModels
             }
 
             if (!await Shell.Current.DisplayAlertAsync("Czy importować",
-                $"Lista zakupow ktora chcesz zaimportowac posiada {amountOfProduct} produktów. " +
+                $"Lista zakupow ktora chcesz zaimportowac posiada {amountOfProduct} pozycji. " +
                 $"Czy chcesz ją zaimportować? " +
                 $"UWAGA obecna lista zakupów zostanie zastąpiona nową. " +
                 $"Jeżeli chcesz zachować aktualną listę, najpierw ją wyeksportuj.", 
