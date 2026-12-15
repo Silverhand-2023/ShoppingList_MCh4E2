@@ -2,48 +2,46 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:ShoppingList_MCh4E2.Views"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="ShoppingList_MCh4E2.Views.CategoryView"
              x:Name="View">
 
     <VerticalStackLayout WidthRequest="1000" Margin="5">
-        <Grid ColumnDefinitions="*,Auto">
-            <Label Text="{Binding CategoryObject.Name, Source={x:Reference View}}"
-                   FontSize="20"
-                   Margin="5"
-                   VerticalOptions="Center"/>
-            <Button Grid.Column="1"
-                    Text="{Binding CollapseButtonText, Source={x:Reference View}}"
-                    Clicked="ToggleExpanded_Clicked">
-                <Button.Triggers>
-                    <DataTrigger TargetType="Button"
-                                 Binding="{Binding CategoryObject.IsExpanded, Source={x:Reference View}}"
-                                 Value="False">
-                        <Setter Property="IsVisible" Value="False"/>
-                    </DataTrigger>
-                </Button.Triggers>
-            </Button>
-            <Button Grid.Column="1"
-                    Text="{Binding ExpandButtonText, Source={x:Reference View}}"
-                    Clicked="ToggleExpanded_Clicked">
-                <Button.Triggers>
-                    <DataTrigger TargetType="Button"
-                                 Binding="{Binding CategoryObject.IsExpanded, Source={x:Reference View}}"
-                                 Value="True">
-                        <Setter Property="IsVisible" Value="False"/>
-                    </DataTrigger>
-                </Button.Triggers>
-            </Button>
-        </Grid>
-        <CollectionView
-            IsVisible="{Binding CategoryObject.IsExpanded, Source={x:Reference View}}"
-            ItemsSource="{Binding CategoryObject.Products, Source={x:Reference View}}">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <controls:ProductView
-                        ProductObject="{Binding .}"
-                        ShoppingListViewModel="{Binding ShoppingListViewModel, Source={x:Reference View}}"/>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+        <toolkit:Expander IsExpanded="True"
+                          x:Name="ProductsExpander">
+            <toolkit:Expander.Header>
+                <Grid ColumnDefinitions="*,auto">
+                    <Label Text="{Binding CategoryObject.Name, Source={x:Reference View}}"
+                           FontSize="20"
+                           Margin="5"
+                           VerticalOptions="Center"/>
+                    <Label Grid.Column="1"
+                           Text="-"
+                           FontSize="30"
+                           VerticalOptions="Center"
+                           Margin="0,0,20,0">
+
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding Source={x:Reference ProductsExpander}, Path=IsExpanded}"
+                                         Value="True">
+                                <Setter Property="Text"
+                                        Value="+"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+
+                    </Label>
+                </Grid>
+            </toolkit:Expander.Header>
+            <CollectionView ItemsSource="{Binding CategoryObject.Products, Source={x:Reference View}}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <controls:ProductView
+                            ProductObject="{Binding .}"
+                            ShoppingListViewModel="{Binding ShoppingListViewModel, Source={x:Reference View}}"/>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </toolkit:Expander>
     </VerticalStackLayout>
 </ContentView>

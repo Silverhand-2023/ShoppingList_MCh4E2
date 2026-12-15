@@ -5,8 +5,6 @@ namespace ShoppingList_MCh4E2.Views;
 
 public partial class CategoryView : ContentView
 {
-    public string CollapseButtonText => "Zwiń";
-    public string ExpandButtonText => "Rozwiń";
 
     public static readonly BindableProperty CategoryObjectProperty =
         BindableProperty.Create(
@@ -40,8 +38,4 @@ public partial class CategoryView : ContentView
         InitializeComponent();
     }
 
-    private void ToggleExpanded_Clicked(object sender, EventArgs e)
-    {
-        CategoryObject.IsExpanded = !CategoryObject.IsExpanded;
-    }
 }
