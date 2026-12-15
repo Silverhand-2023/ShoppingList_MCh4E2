@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList_MCh4E2.Views.ProductView"
+             x:Name="View">
+    
+    <Grid ColumnDefinitions="auto,*,*,*,*,auto,*,auto"
+          Margin="0,1">
+        <Grid.Triggers>
+            <DataTrigger TargetType="Grid"
+                         Binding="{Binding IsPurchased}"
+                         Value="true">
+                <Setter Property="Opacity" Value="0.7"/>
+            </DataTrigger>
+        </Grid.Triggers>
+        
+        <CheckBox
+            IsChecked="{Binding IsPurchased, Mode=OneWay}"
+            CheckedChanged="IsPurchased_CheckedChanged"/>
+        
+        <Label 
+            Text="{Binding Name}"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            Grid.Column="1"/>
+
+        <HorizontalStackLayout Grid.Column="2">
+            <Button Text="{Binding IncreaseQuantityButtonText, Source={x:Reference View}}"
+                    FontSize="20"
+                    BackgroundColor="Transparent"
+                    TextColor="DarkGreen"
+                    Clicked="IncreaseQuantity_Clicked"/>
+            <Entry x:Name="EntryQuantity"
+                   Text="{Binding Quantity}"
+                   WidthRequest="80"
+                   VerticalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Focused="Quantity_Focused"
+                   Unfocused="Quantity_Unfocused"/>
+            <Button Text="{Binding DecreaseQuantityButtonText, Source={x:Reference View}}"
+                    FontSize="20"
+                    BackgroundColor="Transparent"
+                    TextColor="DarkRed"
+                    Clicked="DecreaseQuantity_Clicked"/>
+        </HorizontalStackLayout>
+        
+        <Label 
+            Text="{Binding QuantityUnit}"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            Grid.Column="3"/>
+
+        <Label 
+            Text="{Binding Shop}"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            Grid.Column="4"/>
+
+        <Label 
+            Text="{Binding Category}"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            Grid.Column="5"/>
+
+        <Label Text="{Binding OptionalProductText, Source={x:Reference View}}"
+               IsVisible="{Binding IsOptional}"
+               VerticalOptions="Center" 
+               HorizontalOptions="Center" 
+               Grid.Column="6">
+        </Label>
+
+        <Button
+            Text="{Binding DeleteButtonText, Source={x:Reference View}}"
+            BackgroundColor="Red"
+            Command="{Binding ShoppingListViewModel.RemoveProductCommand, Source={x:Reference View}}"
+            CommandParameter="{Binding .}"
+            Grid.Column="7"/>
+    </Grid>
+</ContentView>

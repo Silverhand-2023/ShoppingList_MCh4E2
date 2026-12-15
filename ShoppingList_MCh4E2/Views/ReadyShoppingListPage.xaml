@@ -1,0 +1,55 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:ShoppingList_MCh4E2.Models"
+             xmlns:viewmodel="clr-namespace:ShoppingList_MCh4E2.ViewModels"
+             x:Class="ShoppingList_MCh4E2.Views.ReadyShoppingListPage"
+             x:DataType="viewmodel:ReadyShoppingListViewModel"
+             x:Name="Page"
+             Title="{Binding PageTitleText}">
+
+    <Grid RowDefinitions="Auto,*" Padding="12">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <Picker Grid.Column="1"
+                    Title="{Binding ShopPickerTitleText}"
+                    ItemsSource="{Binding Shops}"
+                    SelectedItem="{Binding SelectedShop}"/>
+            <Button Grid.Column="2"
+                    Text="{Binding GenerateListButtonText}"
+                    Command="{Binding GenerateListCommand}"/>
+        </Grid>
+
+        <CollectionView Grid.Row="1"
+                        IsVisible="{Binding IsListGenerated}"
+                        ItemsSource="{Binding ReadyProducts}">
+            <CollectionView.EmptyView>
+                <Label Text="{Binding EmptyListText}"
+                       HorizontalTextAlignment="Center"
+                       Margin="10"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:Product">
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto"
+                          ColumnSpacing="2"
+                          Padding="4">
+                        <CheckBox IsChecked="{Binding IsPurchased, Mode=OneWay}"
+                                  CheckedChanged="IsPurchased_CheckedChanged"/>
+                        <Label Grid.Column="1"
+                               Text="{Binding Name}"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="2"
+                               Text="{Binding BindingContext.OptionalProductText, Source={x:Reference Page}}"
+                               IsVisible="{Binding IsOptional}"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="3"
+                               Text="{Binding Quantity}"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="4"
+                               Text="{Binding QuantityUnit}"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
