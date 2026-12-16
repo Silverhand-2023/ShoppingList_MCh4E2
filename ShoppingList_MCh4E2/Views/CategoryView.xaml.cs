@@ -6,7 +6,8 @@ namespace ShoppingList_MCh4E2.Views;
 public partial class CategoryView : ContentView
 {
     bool _isExpanded = true;
-    public string InitExpansionIndicatorText => "Zwiń";
+    public string ExpandListText => "Rozwiń";
+    public string CollapseListText => "Zwiń";
 
     public static readonly BindableProperty CategoryObjectProperty =
         BindableProperty.Create(
@@ -46,11 +47,11 @@ public partial class CategoryView : ContentView
         ProductsCollectionView.IsVisible = _isExpanded;
         if(_isExpanded)
         {
-            ExpansionIndicator.Text = "Zwiń";
+            ExpansionIndicator.Text = CollapseListText;
         }
         else
         {
-            ExpansionIndicator.Text = "Rozwiń";
+            ExpansionIndicator.Text = ExpandListText;
         }
 
     }

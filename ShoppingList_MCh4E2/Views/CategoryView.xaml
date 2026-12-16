@@ -11,7 +11,7 @@
                    FontSize="20"
                    VerticalOptions="Center"/>
             <Button x:Name="ExpansionIndicator"
-                    Text="{Binding InitExpansionIndicatorText, Source={x:Reference View}}"
+                    Text="{Binding CollapseListText, Source={x:Reference View}}"
                     Grid.Column="1"
                     WidthRequest="150"
                     Clicked="CategoryHeader_Clicked">
