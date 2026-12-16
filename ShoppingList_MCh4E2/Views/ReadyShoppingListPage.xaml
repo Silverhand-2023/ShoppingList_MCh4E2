@@ -30,7 +30,7 @@
                 <DataTemplate x:DataType="model:Product">
                     <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto"
                           ColumnSpacing="2"
-                          Padding="4">
+                          Padding="10,0,10,0">
                         <CheckBox IsChecked="{Binding IsPurchased, Mode=OneWay}"
                                   CheckedChanged="IsPurchased_CheckedChanged"/>
                         <Label Grid.Column="1"

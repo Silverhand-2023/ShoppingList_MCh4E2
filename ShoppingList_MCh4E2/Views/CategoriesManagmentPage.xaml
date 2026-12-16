@@ -36,7 +36,7 @@
                 </CollectionView.EmptyView>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="x:String">
-                        <HorizontalStackLayout Margin="0,20">
+                        <HorizontalStackLayout Padding="0,2">
                             <Label Text="{Binding .}"
                                    VerticalTextAlignment="Center"
                                    WidthRequest="300"/>
