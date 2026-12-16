@@ -56,6 +56,7 @@ namespace ShoppingList_MCh4E2.ViewModels
         public ReadyShoppingListViewModel(ShoppingListViewModel shoppingListViewModel)
         {
             ShoppingListViewModel = shoppingListViewModel;
+            Shops.Insert(0, "Wszystkie sklepy");
             selectedShop = Shops[0];
             GenerateListCommand = new Command(GenerateList);
         }
@@ -68,7 +69,7 @@ namespace ShoppingList_MCh4E2.ViewModels
             foreach (Product product in ShoppingListViewModel.ShoppingList
                 .SelectMany(category => category.Products)
                 .Where(product => !product.IsPurchased)
-                .Where(product => SelectedShop == product.Shop))
+                .Where(product => SelectedShop == "Wszystkie sklepy" ? true : SelectedShop == product.Shop))
             {
                 ReadyProducts.Add(product);
             }

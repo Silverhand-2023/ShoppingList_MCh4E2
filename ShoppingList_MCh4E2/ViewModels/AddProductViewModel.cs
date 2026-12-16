@@ -107,6 +107,7 @@ namespace ShoppingList_MCh4E2.ViewModels
             AddProductCommand = new Command(async() => await AddProduct());
 
             quantityUnit = QuantityUnits[0];
+            Shops.Insert(0, "Brak");
             shop = Shops[0];
         }
 
@@ -141,7 +142,7 @@ namespace ShoppingList_MCh4E2.ViewModels
 
             ShoppingListViewModel.AddProductToShoppingList(
                 Category,
-                new Product(Name, decimal.Parse(quantityString), QuantityUnit, false, IsOptional, Shop)
+                new Product(Name, decimal.Parse(quantityString), QuantityUnit, false, IsOptional, Shop == "Brak" ? "" : Shop)
             );
 
             await Shell.Current.GoToAsync("..");
